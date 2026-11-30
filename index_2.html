@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nytår i Barca 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Plan: dark midnight stage, champagne gold as the one bold accent; each day tints a single accent.
+   Layout: formal centered cover with five buttons, then one calm column per day. Single dark theme by choice. */
+:root {
+  --ink: #0a0e1d;
+  --ink-2: #121830;
+  --line: rgba(243, 234, 215, 0.16);
+  --paper: #f3ead7;
+  --muted: #b9b4a6;
+  --gold: #d9b15a;
+  --a: var(--gold);
+  --display: "Bodoni Moda", "Didot", Georgia, serif;
+  --body: "Jost", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.55;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(1200px 500px at 50% -10%, rgba(217,177,90,.14), transparent 60%),
+    radial-gradient(800px 500px at 100% 100%, rgba(95,168,211,.07), transparent 60%);
+  background-attachment: fixed;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.view { display: none; }
+.view.on { display: block; }
+
+/* ---------- COVER ---------- */
+.cover { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 56px 20px 40px; text-align: center; }
+.eyebrow { letter-spacing: .38em; text-transform: uppercase; font-size: 12px; color: var(--gold); font-weight: 400; }
+.cover h1 { font-family: var(--display); font-weight: 500; margin: 18px 0 6px; line-height: .95; font-size: clamp(44px, 9vw, 92px); text-wrap: balance; }
+.cover h1 em { font-style: italic; color: var(--gold); }
+.year { font-family: var(--display); font-weight: 700; font-size: clamp(88px, 22vw, 210px); line-height: 1; letter-spacing: .02em; margin: 6px 0 4px; display: inline-flex; align-items: baseline; color: var(--paper); }
+.year .digit { position: relative; display: inline-block; width: .62em; height: 1em; }
+.year .digit span { position: absolute; inset: 0; text-align: center; }
+.year .six { animation: six 9s ease-in-out infinite; }
+.year .seven { color: var(--gold); animation: seven 9s ease-in-out infinite; }
+@keyframes six { 0%, 25% { opacity: 1; transform: none; filter: none; } 50%, 75% { opacity: 0; transform: translateY(-.08em) scale(.92); filter: blur(6px); } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes seven { 0%, 25% { opacity: 0; transform: translateY(.08em) scale(.92); filter: blur(6px); } 50%, 75% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; transform: translateY(.08em) scale(.92); filter: blur(6px); } }
+.tag { color: var(--muted); letter-spacing: .12em; font-size: 14px; margin: 4px 0 34px; text-transform: uppercase; }
+.rule { width: 72px; height: 1px; background: var(--gold); margin: 0 auto 34px; }
+.nav5 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: min(760px, 100%); }
+.nav5 a { text-decoration: none; border: 1px solid var(--line); background: rgba(18,24,48,.6); padding: 18px 8px 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: border-color .2s, transform .2s, background .2s; }
+.nav5 a:hover { border-color: var(--gold); background: rgba(217,177,90,.08); transform: translateY(-3px); }
+.nav5 .n { font-family: var(--display); font-size: clamp(30px, 6vw, 46px); line-height: 1; font-weight: 500; }
+.nav5 .l { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.nav5 a.guest { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 14px; padding: 16px; border-color: rgba(217,177,90,.5); }
+.nav5 a.guest .n { font-size: 24px; font-style: italic; }
+.foot { margin-top: 42px; font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+
+/* ---------- DAY PAGES ---------- */
+.topbar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: rgba(10,14,29,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+.topbar a { text-decoration: none; color: var(--muted); }
+.topbar a:hover { color: var(--paper); }
+.topbar .pills { display: flex; gap: 6px; }
+.topbar .pills a { padding: 4px 10px; border: 1px solid transparent; }
+.topbar .pills a.cur { border-color: var(--gold); color: var(--gold); }
+.wrap { width: min(860px, 100%); margin: 0 auto; padding: 0 20px 70px; }
+.dayhead { padding: 54px 0 26px; }
+.dayhead .eyebrow { color: var(--a); }
+.dayhead h2 { font-family: var(--display); font-weight: 500; font-size: clamp(38px, 8vw, 72px); line-height: 1; margin: 12px 0 10px; text-wrap: balance; }
+.dayhead h2 em { color: var(--a); font-style: italic; }
+.dayhead p { color: var(--muted); max-width: 52ch; margin: 0; }
+
+.ph { position: relative; aspect-ratio: 16 / 7; margin: 18px 0 8px; display: flex; align-items: flex-end; padding: 14px 16px; border: 1px solid var(--line); overflow: hidden;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 12px, transparent 12px 24px), linear-gradient(135deg, var(--c1), var(--c2)); }
+.ph span { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: rgba(243,234,215,.75); }
+
+.block { margin-top: 38px; --a: var(--gold); }
+.block h3 { font-family: var(--display); font-weight: 500; font-size: 28px; margin: 0 0 4px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.block h3 small { font-family: var(--body); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--a); font-weight: 400; }
+.block .sub { color: var(--muted); margin: 0 0 6px; }
+.tl { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.tl li { display: grid; grid-template-columns: 130px 1fr; gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.tl .t { font-family: var(--display); font-size: 20px; color: var(--a); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.tl .d { min-width: 0; }
+.tl .d b { font-weight: 500; }
+.tl .d small { display: block; color: var(--muted); margin-top: 2px; font-size: 14px; }
+.addr { display: inline-block; margin-top: 12px; padding: 10px 16px; border: 1px solid var(--a); text-decoration: none; font-size: 14px; letter-spacing: .06em; }
+.addr:hover { background: rgba(255,255,255,.06); }
+
+.who { margin-top: 30px; padding: 18px 20px; background: var(--ink-2); border-left: 2px solid var(--a); }
+.who h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--a); font-weight: 500; }
+.who ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.who li b { font-weight: 500; }
+
+.soon { margin-top: 30px; border: 1px dashed var(--line); padding: 18px 20px; color: var(--muted); }
+.soon b { color: var(--paper); font-weight: 500; }
+.note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 54px; padding-top: 20px; border-top: 1px solid var(--line); }
+.pager a { text-decoration: none; font-family: var(--display); font-size: 20px; }
+.pager a small { display: block; font-family: var(--body); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.pager a:hover { color: var(--gold); }
+.pager .r { text-align: right; margin-left: auto; }
+
+/* ---------- GUESTS ---------- */
+.couples { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 26px; }
+.couple { border: 1px solid var(--line); background: var(--ink-2); }
+.couple .ph { margin: 0; aspect-ratio: 4 / 3; border: 0; border-bottom: 1px solid var(--line); justify-content: center; align-items: center; text-align: center; }
+.couple h3 { margin: 0; padding: 14px 16px 16px; font-family: var(--display); font-weight: 500; font-size: 22px; }
+.couple h3 i { color: var(--gold); padding: 0 .3em; }
+
+/* ---------- DAY THEMES ---------- */
+body[data-day="29"] { --a: #6cb4e0; }
+body[data-day="30"] { --a: #ee8a5b; }
+body[data-day="31"] { --a: var(--gold); }
+body[data-day="01"] { --a: #b5a9e6; }
+body[data-day="g"] { --a: var(--gold); }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .nav5 { grid-template-columns: repeat(2, 1fr); }
+  .tl li { grid-template-columns: 1fr; gap: 2px; }
+  .ph { aspect-ratio: 16 / 10; }
+  .topbar .pills a { padding: 4px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .year .six, .year .seven { animation: none; }
+  .year .seven { opacity: 0; }
+  .nav5 a { transition: none; }
+}
+</style>
+</head>
+<body data-day="home">
+
+<!-- ================= FORSIDE ================= -->
+<main class="view on" id="v-home">
+  <section class="cover">
+    <div class="eyebrow">Barcelona &nbsp;·&nbsp; 29. dec – 1. jan</div>
+    <h1>Nytår <em>i</em> Barca</h1>
+    <div class="year" aria-label="2026"><span>202</span><span class="digit" aria-hidden="true"><span class="six">6</span><span class="seven">7</span></span></div>
+    <div class="tag">10 personer &nbsp;·&nbsp; 5 par</div>
+    <div class="rule"></div>
+    <nav class="nav5" aria-label="Vælg dag">
+      <a href="#dag-29"><span class="n">29</span><span class="l">December</span></a>
+      <a href="#dag-30"><span class="n">30</span><span class="l">December</span></a>
+      <a href="#dag-31"><span class="n">31</span><span class="l">December</span></a>
+      <a href="#dag-01"><span class="n">01</span><span class="l">Januar</span></a>
+      <a class="guest" href="#gaester"><span class="n">Gæsteliste</span><span class="l">Fem par</span></a>
+    </nav>
+    <div class="foot">Program &amp; planlægning</div>
+  </section>
+</main>
+
+<!-- ================= 29 ================= -->
+<main class="view" id="v-dag-29">
+  <header class="topbar"><a href="#">← Forside</a><div class="pills"><a class="cur" href="#dag-29">29</a><a href="#dag-30">30</a><a href="#dag-31">31</a><a href="#dag-01">01</a></div></header>
+  <div class="wrap">
+    <div class="dayhead">
+      <div class="eyebrow">Tirsdag 29. december</div>
+      <h2>Ankomst <em>&amp;</em> fælles aktivitet</h2>
+      <p>Først rejsen, så Gràcia, og til sidst salsa.</p>
+    </div>
+
+    <section class="block" style="--a:#6cb4e0">
+      <h3>Afrejse <small>Rejseleder: Magnus</small></h3>
+      <p class="sub">Magnus samler os i lufthavnen og får alle sikkert frem.</p>
+      <div class="ph" style="--c1:#16385a;--c2:#0c1730"><span>Billede følger · Magnus som rejseleder</span></div>
+      <ul class="tl">
+        <li><span class="t">12.30–15.00</span><span class="d"><b>Ankomst</b><small>To Ubers til lejlighederne og aflevering af bagage.</small></span></li>
+      </ul>
+    </section>
+
+    <section class="block" style="--a:#e5805e">
+      <h3>Alfreds kvarter <small>Gràcia</small></h3>
+      <p class="sub">Vi tager hen, hvor Alfred bor. Her sker resten af dagen.</p>
+      <div class="ph" style="--c1:#7a2f2a;--c2:#2a1220"><span>Billede følger · Gràcia / Barça</span></div>
+      <ul class="tl">
+        <li><span class="t">15.00–18.00</span><span class="d"><b>Parvis konkurrence i lokalområdet</b><small>Point og drinks.</small></span></li>
+        <li><span class="t">Ca. 21.00</span><span class="d"><b>Paella i Alfreds område</b></span></li>
+      </ul>
+      <a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=Carrer+de+Bonavista+21+08012+Barcelona" target="_blank" rel="noopener">Carrer de Bonavista 21, Gràcia, 08012 Barcelona →</a>
+    </section>
+
+    <section class="block" style="--a:#f0568f">
+      <h3>Salsa <small>Aften</small></h3>
+      <div class="ph" style="--c1:#6b1743;--c2:#1c0b2b"><span>Billede følger · Salsa party</span></div>
+      <ul class="tl">
+        <li><span class="t">Efter paellaen</span><span class="d"><b>Plaza / salsabar og derefter klub</b><small>Fri hjemgang.</small></span></li>
+      </ul>
+    </section>
+
+    <div class="who"><h4>Ansvar i dag</h4><ul>
+      <li><b>Magnus</b> · rejseleder og fly check-in</li>
+      <li><b>Alfred</b> · konkurrencen, præmien og paellaen</li>
+      <li><b>Albert</b> · drinks</li>
+    </ul></div>
+
+    <nav class="pager"><a href="#"><small>Tilbage</small>Forside</a><a class="r" href="#dag-30"><small>Næste</small>30. december →</a></nav>
+  </div>
+</main>
+
+<!-- ================= 30 ================= -->
+<main class="view" id="v-dag-30">
+  <header class="topbar"><a href="#">← Forside</a><div class="pills"><a href="#dag-29">29</a><a class="cur" href="#dag-30">30</a><a href="#dag-31">31</a><a href="#dag-01">01</a></div></header>
+  <div class="wrap">
+    <div class="dayhead">
+      <div class="eyebrow">Onsdag 30. december</div>
+      <h2>Oplevelser <em>&amp;</em> fælles frokost</h2>
+      <p>Byen, vandet, Sagrada Familia og vin på taget.</p>
+    </div>
+    <div class="ph" style="--c1:#8a4a2a;--c2:#1b2440"><span>Billede følger · Barcelona, Sagrada Familia</span></div>
+
+    <section class="block">
+      <ul class="tl">
+        <li><span class="t">11.00–14.00</span><span class="d"><b>Fri morgenmad og shopping</b><small>Alfred deler anbefalinger og kort.</small></span></li>
+        <li><span class="t">14.00–17.30</span><span class="d"><b>Lang frokost ved vandet</b><small>Derefter Sagrada Familia og fælles foto.</small></span></li>
+        <li><span class="t">Aften</span><span class="d"><b>Vin på Eleven Rooftop</b><small>Fri aftensmad og hjemgang. Ingen fælles bytur.</small></span></li>
+      </ul>
+    </section>
+
+    <div class="soon"><b>Alfreds anbefalinger</b><br>Steder og kort lægges ind her.</div>
+
+    <div class="who"><h4>Ansvar i dag</h4><ul>
+      <li><b>Alfred</b> · anbefalinger og frokostrestaurant</li>
+      <li><b>Magnus</b> · rooftop</li>
+    </ul></div>
+
+    <nav class="pager"><a href="#dag-29"><small>Forrige</small>← 29. december</a><a class="r" href="#dag-31"><small>Næste</small>31. december →</a></nav>
+  </div>
+</main>
+
+<!-- ================= 31 ================= -->
+<main class="view" id="v-dag-31">
+  <header class="topbar"><a href="#">← Forside</a><div class="pills"><a href="#dag-29">29</a><a href="#dag-30">30</a><a class="cur" href="#dag-31">31</a><a href="#dag-01">01</a></div></header>
+  <div class="wrap">
+    <div class="dayhead">
+      <div class="eyebrow">Torsdag 31. december</div>
+      <h2>Nytårsaften <em>i Airbnb</em></h2>
+      <p>Vi laver festen selv. Tidspunkterne er forslag.</p>
+    </div>
+    <div class="ph" style="--c1:#5a4416;--c2:#0b0f22"><span>Billede følger · Nytårsaften</span></div>
+
+    <section class="block">
+      <ul class="tl">
+        <li><span class="t">11.00–17.00*</span><span class="d"><b>Indkøbsmissioner, madlavning og oppyntning</b><small>Parvise indkøbsmissioner.</small></span></li>
+        <li><span class="t">18.30–21.30*</span><span class="d"><b>Velkomst, forret, hovedret og dessert</b><small>Med lege mellem retterne.</small></span></li>
+        <li><span class="t">21.30–00.00*</span><span class="d"><b>Lege, Alfreds konkurrencefinale og selfies</b><small>Skål ved midnat på terrassen, hvis tilladt.</small></span></li>
+        <li><span class="t">Efter 00.00</span><span class="d"><b>Fælles klubbesøg ønskes</b><small>Klub og billetter er ikke afklaret.</small></span></li>
+      </ul>
+      <p class="note">* Forslag til tidspunkter.</p>
+    </section>
+
+    <div class="who"><h4>Hvem laver hvad</h4><ul>
+      <li><b>Alfred</b> · forret og klub</li>
+      <li><b>Præs</b> · hovedret og budget</li>
+      <li><b>Ams</b> · dessert</li>
+      <li><b>Magnus</b> · oppyntning og Airbnb</li>
+      <li><b>Albert</b> · booze</li>
+    </ul></div>
+    <div class="soon"><b>Indslag</b><br>Alle må gerne komme med indslag til aftenen: quiz, bordmissioner, drukleg, bevægelse eller noget kreativt. Sig til, hvor lang tid det tager, og hvad I skal bruge.</div>
+
+    <nav class="pager"><a href="#dag-30"><small>Forrige</small>← 30. december</a><a class="r" href="#dag-01"><small>Næste</small>1. januar →</a></nav>
+  </div>
+</main>
+
+<!-- ================= 01 ================= -->
+<main class="view" id="v-dag-01">
+  <header class="topbar"><a href="#">← Forside</a><div class="pills"><a href="#dag-29">29</a><a href="#dag-30">30</a><a href="#dag-31">31</a><a class="cur" href="#dag-01">01</a></div></header>
+  <div class="wrap">
+    <div class="dayhead">
+      <div class="eyebrow">Fredag 1. januar</div>
+      <h2>Check-out <em>&amp;</em> hjemrejse</h2>
+      <p>Tak for en fed tur.</p>
+    </div>
+    <div class="ph" style="--c1:#34305a;--c2:#12142a"><span>Billede følger · Godmorgen 2027</span></div>
+    <nav class="pager"><a href="#dag-31"><small>Forrige</small>← 31. december</a><a class="r" href="#gaester"><small>Næste</small>Gæsteliste →</a></nav>
+  </div>
+</main>
+
+<!-- ================= GÆSTER ================= -->
+<main class="view" id="v-gaester">
+  <header class="topbar"><a href="#">← Forside</a><div class="pills"><a href="#dag-29">29</a><a href="#dag-30">30</a><a href="#dag-31">31</a><a href="#dag-01">01</a></div></header>
+  <div class="wrap">
+    <div class="dayhead">
+      <div class="eyebrow">Fem par</div>
+      <h2>Gæste<em>listen</em></h2>
+      <p>Ti personer, fem par.</p>
+    </div>
+    <div class="couples">
+      <article class="couple"><div class="ph" style="--c1:#2c3a63;--c2:#141a33"><span>Billede følger</span></div><h3>Nele<i>&amp;</i>Ams</h3></article>
+      <article class="couple"><div class="ph" style="--c1:#4a2f5e;--c2:#161228"><span>Billede følger</span></div><h3>Ingrid<i>&amp;</i>Wedell</h3></article>
+      <article class="couple"><div class="ph" style="--c1:#6a3426;--c2:#1a1426"><span>Billede følger</span></div><h3>Alfred<i>&amp;</i>Mathilde</h3></article>
+      <article class="couple"><div class="ph" style="--c1:#1f4a4a;--c2:#101a2a"><span>Billede følger</span></div><h3>Mag<i>&amp;</i>Emse</h3></article>
+      <article class="couple"><div class="ph" style="--c1:#5a4416;--c2:#101326"><span>Billede følger</span></div><h3>Albert<i>&amp;</i>Viola</h3></article>
+    </div>
+    <nav class="pager"><a href="#dag-01"><small>Forrige</small>← 1. januar</a><a class="r" href="#"><small>Til</small>Forsiden</a></nav>
+  </div>
+</main>
+
+<script>
+(function () {
+  var views = { "": "home", "dag-29": "29", "dag-30": "30", "dag-31": "31", "dag-01": "01", "gaester": "g" };
+  function show() {
+    var h = (location.hash || "").replace("#", "");
+    if (!(h in views)) h = "";
+    document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("on"); });
+    var el = document.getElementById("v-" + (h || "home"));
+    if (el) el.classList.add("on");
+    document.body.setAttribute("data-day", views[h]);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+  show();
+})();
+</script>
+</body>
+</html>
